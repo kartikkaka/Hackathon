@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport - Chalgunbe Bastar</title>
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- Navbar & Base Styles --- */
+        .lang-toggle { display: flex; align-items: center; gap: 5px; color: #333; text-decoration: none; font-weight: 500; margin-right: 15px; }
+        .nav-actions { display: flex; align-items: center; gap: 15px; }
+        .text-orange { color: #e67e22; }
+        .text-green { color: #2e7d32; }
+        
+        /* --- Transport Hero Section --- */
+        .transport-hero {
+            background: linear-gradient(to right, #e8ede4, #f8efe6);
+            padding: 80px 20px 60px;
+            text-align: center;
+        }
+        .transport-hero h1 { font-size: 2.5rem; color: #333; margin-bottom: 10px; }
+        .transport-hero p { color: #666; font-size: 1.1rem; }
+
+        /* --- Transport Services Section --- */
+        .services-section { padding: 60px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { font-size: 2rem; color: #333; margin-bottom: 5px; }
+        .section-header h3 { font-size: 1.5rem; color: #e67e22; margin-bottom: 15px; font-weight: normal; }
+        .section-header p { color: #666; max-width: 600px; margin: 0 auto; line-height: 1.6; }
+
+        /* --- Vehicle Grid & Cards --- */
+        .vehicle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        .vehicle-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        .vehicle-card:hover { transform: translateY(-5px); }
+        
+        .card-badge { position: absolute; top: 20px; left: 20px; padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; }
+        .badge-economy { background: #e8f5e9; color: #2e7d32; }
+        .badge-adventure { background: #fff3e0; color: #e65100; }
+        .badge-premium { background: #f3e5f5; color: #7b1fa2; }
+        .badge-comfort { background: #e3f2fd; color: #1565c0; }
+        .badge-group { background: #fff8e1; color: #f57f17; }
+        
+        .card-rating { position: absolute; top: 20px; right: 20px; background: #333; color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; display: flex; align-items: center; gap: 4px; }
+        .card-rating i { color: #ffca28; }
+
+        .vehicle-img { width: 100%; height: 180px; object-fit: contain; margin: 30px 0 15px; }
+        
+        .vehicle-title { font-size: 1.2rem; color: #333; margin-bottom: 2px; font-weight: bold; }
+        .vehicle-subtitle { font-size: 1rem; color: #e67e22; margin-bottom: 10px; }
+        .vehicle-desc { font-size: 0.9rem; color: #666; margin-bottom: 20px; }
+
+        .vehicle-details { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.9rem; color: #444; }
+        .vehicle-details i { color: #e67e22; width: 16px; margin-right: 5px; }
+        .price-text { font-weight: bold; color: #333; }
+        .driver-rating { color: #ff9800; font-size: 0.8rem; }
+
+        .vehicle-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 15px 0 20px; }
+        .v-tag { background: #8b5a2b; color: #fff; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; }
+
+        .btn-book { background: #f28500; color: #fff; border: none; width: 100%; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.3s; }
+        .btn-book:hover { background: #d67100; }
+
+        /* --- Features Row --- */
+        .features-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); margin-bottom: 60px; text-align: center; }
+        .feature-icon { width: 50px; height: 50px; background: #fff3e0; color: #e67e22; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin: 0 auto 15px; }
+        .feature-title { font-weight: bold; color: #333; margin-bottom: 8px; font-size: 1rem; }
+        .feature-desc { font-size: 0.85rem; color: #777; line-height: 1.4; }
+
+        /* --- Help Box --- */
+        .help-box { background: #faebd7; max-width: 800px; margin: 0 auto; padding: 40px; border-radius: 12px; text-align: center; }
+        .help-box h3 { font-size: 1.5rem; color: #333; margin-bottom: 10px; }
+        .help-box p { color: #555; margin-bottom: 25px; }
+        .help-buttons { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .btn-call { background: #f28500; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; display: flex; align-items: center; gap: 8px; }
+        .btn-outline { background: #fff; color: #333; border: 1px solid #ccc; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; display: flex; align-items: center; gap: 8px; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .features-row { grid-template-columns: repeat(2, 1fr); }
+            .transport-hero h1 { font-size: 2rem; }
+        }
+        @media (max-width: 480px) {
+            .features-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <span class="text-green">Ch</span><span class="text-orange">लगुंबे बस्तर</span>
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="nav-link" data-en="Home" data-hi="होम">Home</a></li>
+            <li><a href="explore.html" class="nav-link" data-en="Explore" data-hi="अन्वेषण">Explore</a></li>
+            <li><a href="plan_trip.html" class="nav-link" data-en="Plan Trip" data-hi="यात्रा योजना">Plan Trip</a></li>
+            <li><a href="festivals.html" class="nav-link" data-en="Festivals" data-hi="त्योहार">Festivals</a></li>
+            <li><a href="gallery.html" class="nav-link" data-en="Gallery" data-hi="गैलरी">Gallery</a></li>
+            <li><a href="transport.html" class="nav-link active" data-en="Transport" data-hi="परिवहन">Transport</a></li>
+            <li><a href="help.html" class="nav-link" data-en="Help" data-hi="सहायता">Help</a></li>
+            <li><a href="contact.html" class="nav-link" data-en="Contact" data-hi="संपर्क">Contact</a></li>
+        </ul>
+        <button type="button" class="nav-toggle" id="navToggle">
+            <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+        </button>
+        <div class="nav-actions" id="navActions">
+            <a href="#" class="lang-toggle" id="langToggle"><i class="fas fa-globe"></i> हिंदी</a>
+            <a href="login.html" class="sign-in auth-link">Sign In</a>
+            <a href="signup.html" class="btn btn-green auth-link">Sign Up</a>
+        </div>
+    </nav>
+
+    <main class="page-main">
+        <section class="transport-hero">
+            <h1>Transport</h1>
+            <p>Reliable and comfortable transportation options for your Bastar journey</p>
+        </section>
+        
+        <section class="services-section">
+            <div class="section-header">
+                <h2>Transport Services</h2>
+                <h3>परिवहन सेवाएं</h3>
+                <p>Book reliable and comfortable transportation for your Bastar journey. From auto rickshaws to luxury SUVs, we have options for every need and budget.</p>
+            </div>
+
+            <div class="vehicle-grid">
+                
+                <div class="vehicle-card">
+                    <span class="card-badge badge-economy">Economy</span>
+                    <span class="card-rating"><i class="fas fa-star"></i> 4.2</span>
+                    <img src="https://auto.hindustantimes.com/cms-images/marutisuzuki_eeco/images/exterior_marutisuzuki-eeco_front-right-side_930x620.jpg" alt="Van" class="vehicle-img" onerror="this.src='https://cdn.motorfloor.com/vehicles/bus/tata-magic-ev.jpg'">
+                    <div class="vehicle-title">Van</div>
+                    <div class="vehicle-subtitle">वैन</div>
+                    <div class="vehicle-desc">Perfect for short distance city travel</div>
+                    <div class="vehicle-details">
+                        <span><i class="fas fa-user-friends"></i> 5 passengers</span>
+                        <span class="price-text">₹10-15 per km</span>
+                    </div>
+                    <div class="vehicle-details">
+                        <span><i class="far fa-clock"></i> 24/7</span>
+                        <span class="driver-rating"><i class="fas fa-star"></i> Driver: 4</span>
+                    </div>
+                    <div class="vehicle-tags">
+                        <span class="v-tag">Local transport</span>
+                        <span class="v-tag">City rides</span>
+                        <span class="v-tag">Quick booking</span>
+                    </div>
+                    <button class="btn-book"><i class="fas fa-check-circle"></i> Book Now</button>
+                </div>
+
+                <div class="vehicle-card">
+                    <span class="card-badge badge-adventure">Adventure</span>
+                    <span class="card-rating"><i class="fas fa-star"></i> 4.6</span>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4eTZHB2aNUIJQjkY_l5WDucgUUK-4yJa7xw&s" alt="Jeep/SUV" class="vehicle-img" onerror="this.src='https://via.placeholder.com/300x180?text=Jeep+Image'">
+                    <div class="vehicle-title">Jeep/SUV</div>
+                    <div class="vehicle-subtitle">जीप/एसयूवी</div>
+                    <div class="vehicle-desc">Ideal for adventure trips and rough terrain</div>
+                    <div class="vehicle-details">
+                        <span><i class="fas fa-user-friends"></i> 6-7 passengers</span>
+                        <span class="price-text">₹18-25 per km</span>
+                    </div>
+                    <div class="vehicle-details">
+                        <span><i class="far fa-clock"></i> 6 AM - 10 PM</span>
+                        <span class="driver-rating"><i class="fas fa-star"></i> Driver: 4.4</span>
+                    </div>
+                    <div class="vehicle-tags">
+                        <span class="v-tag">4WD capable</span>
+                        <span class="v-tag">Jungle safari</span>
+                        <span class="v-tag">Mountain roads</span>
+                    </div>
+                    <button class="btn-book"><i class="fas fa-check-circle"></i> Book Now</button>
+                </div>
+
+                <div class="vehicle-card">
+                    <span class="card-badge badge-premium">Premium</span>
+                    <span class="card-rating"><i class="fas fa-star"></i> 4.7</span>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTI8V62cXcxRDbXCOSFaiaKfiD9RUeqqTsx-A&s" alt="Scorpio/Bolero" class="vehicle-img" onerror="this.src='https://via.placeholder.com/300x180?text=Scorpio+Image'">
+                    <div class="vehicle-title">Scorpio/Bolero</div>
+                    <div class="vehicle-subtitle">स्कॉर्पियो/बोलेरो</div>
+                    <div class="vehicle-desc">Best for group tours and long distance travel</div>
+                    <div class="vehicle-details">
+                        <span><i class="fas fa-user-friends"></i> 7-8 passengers</span>
+                        <span class="price-text">₹20-30 per km</span>
+                    </div>
+                    <div class="vehicle-details">
+                        <span><i class="far fa-clock"></i> 24/7</span>
+                        <span class="driver-rating"><i class="fas fa-star"></i> Driver: 4.5</span>
+                    </div>
+                    <div class="vehicle-tags">
+                        <span class="v-tag">Group travel</span>
+                        <span class="v-tag">Luggage space</span>
+                        <span class="v-tag">Comfortable seating</span>
+                    </div>
+                    <button class="btn-book"><i class="fas fa-check-circle"></i> Book Now</button>
+                </div>
+
+                <div class="vehicle-card">
+                    <span class="card-badge badge-comfort">Comfort</span>
+                    <span class="card-rating"><i class="fas fa-star"></i> 4.5</span>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnJEm1Td7QWbMdX_feOxnI5XzxCidL--WS5Q&s" alt="Taxi/Sedan" class="vehicle-img" onerror="this.src='https://via.placeholder.com/300x180?text=Taxi+Image'">
+                    <div class="vehicle-title">Taxi/Sedan</div>
+                    <div class="vehicle-subtitle">टैक्सी/सेडान</div>
+                    <div class="vehicle-desc">Comfortable for small groups and business travel</div>
+                    <div class="vehicle-details">
+                        <span><i class="fas fa-user-friends"></i> 4 passengers</span>
+                        <span class="price-text">₹15-22 per km</span>
+                    </div>
+                    <div class="vehicle-details">
+                        <span><i class="far fa-clock"></i> 24/7</span>
+                        <span class="driver-rating"><i class="fas fa-star"></i> Driver: 4.3</span>
+                    </div>
+                    <div class="vehicle-tags">
+                        <span class="v-tag">Comfortable ride</span>
+                        <span class="v-tag">AC</span>
+                        <span class="v-tag">City to city</span>
+                    </div>
+                    <button class="btn-book"><i class="fas fa-check-circle"></i> Book Now</button>
+                </div>
+
+                <div class="vehicle-card">
+                    <span class="card-badge badge-group">Group</span>
+                    <span class="card-rating"><i class="fas fa-star"></i> 4.3</span>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMdkfQKIOvHqmLlLgBokOiyzN1JV1uj9Ue-Q&s" alt="Bus/Minibus" class="vehicle-img" onerror="this.src='https://via.placeholder.com/300x180?text=Bus+Image'">
+                    <div class="vehicle-title">Bus/Minibus</div>
+                    <div class="vehicle-subtitle">बस/मिनिबस</div>
+                    <div class="vehicle-desc">Perfect for large groups and extended tours</div>
+                    <div class="vehicle-details">
+                        <span><i class="fas fa-user-friends"></i> 12-20 passengers</span>
+                        <span class="price-text">₹25-40 per km</span>
+                    </div>
+                    <div class="vehicle-details">
+                        <span><i class="far fa-clock"></i> 6 AM - 11 PM</span>
+                        <span class="driver-rating"><i class="fas fa-star"></i> Driver: 4.1</span>
+                    </div>
+                    <div class="vehicle-tags">
+                        <span class="v-tag">Large groups</span>
+                        <span class="v-tag">Tour packages</span>
+                        <span class="v-tag">Long distance</span>
+                    </div>
+                    <button class="btn-book"><i class="fas fa-check-circle"></i> Book Now</button>
+                </div>
+
+                <div class="vehicle-card">
+                    <span class="card-badge badge-economy">Economy</span>
+                    <span class="card-rating"><i class="fas fa-star"></i> 4.1</span>
+                    <img src="https://content.jdmagicbox.com/v2/comp/jaipur/u9/0141px141.x141.240418205214.k9u9/catalogue/freedo-hans-vihar-jaipur-bike-on-rent-y8nxo2a0w5-250.jpg" alt="Bike/Motorcycle" class="vehicle-img" onerror="this.src='https://via.placeholder.com/300x180?text=Bike+Image'">
+                    <div class="vehicle-title">Bike/Motorcycle</div>
+                    <div class="vehicle-subtitle">बाइक/मोटरसाइकिल</div>
+                    <div class="vehicle-desc">Fast and economical for short trips</div>
+                    <div class="vehicle-details">
+                        <span><i class="fas fa-user-friends"></i> 2 passengers</span>
+                        <span class="price-text">₹8-12 per km</span>
+                    </div>
+                    <div class="vehicle-details">
+                        <span><i class="far fa-clock"></i> 6 AM - 10 PM</span>
+                        <span class="driver-rating"><i class="fas fa-star"></i> Driver: 3.9</span>
+                    </div>
+                    <div class="vehicle-tags">
+                        <span class="v-tag">Quick travel</span>
+                        <span class="v-tag">Traffic easy</span>
+                        <span class="v-tag">Economical</span>
+                    </div>
+                    <button class="btn-book"><i class="fas fa-check-circle"></i> Book Now</button>
+                </div>
+
+            </div>
+
+            <div class="features-row">
+                <div class="feature-box">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div class="feature-title">Verified Drivers</div>
+                    <div class="feature-desc">All drivers are background verified and licensed</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon"><i class="far fa-clock"></i></div>
+                    <div class="feature-title">24/7 Available</div>
+                    <div class="feature-desc">Round the clock booking and support service</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon"><i class="fas fa-gas-pump"></i></div>
+                    <div class="feature-title">Fuel Included</div>
+                    <div class="feature-desc">No hidden charges, fuel costs included in fare</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <div class="feature-title">Digital Receipt</div>
+                    <div class="feature-desc">Get instant PDF receipts for all bookings</div>
+                </div>
+            </div>
+
+            <div class="help-box">
+                <h3>Need Help with Booking?</h3>
+                <p>Call our transport helpline for immediate assistance or custom requirements</p>
+                <div class="help-buttons">
+                    <a href="tel:+917782226677" class="btn-call"><i class="fas fa-phone-alt"></i> Call +91-7782-226677</a>
+                    <a href="#" class="btn-outline"><i class="far fa-calendar-alt"></i> Book Multi-Day Trip</a>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+
+    
+
+    <footer class="site-footer">
+        <div class="footer-logo"><span class="text-white">Ch</span><span class="text-orange">लगुंबे बस्तर</span></div>
+        <p>Feel Bastar, Explore Beyond</p>
+        <p class="copyright">2024 ChalgunbeBastar.com</p>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/components.js"></script>
+</body>
+</html>
